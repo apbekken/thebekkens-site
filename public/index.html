@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bekkens</title>
+<meta name="description" content="The Bekken household in Snoqualmie, Washington, and its private AI assistant.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f4ef; --surface: #ffffff; --fg: #1d2421; --muted: #5d6762; --line: #e4e0d6;
+    --pine: #2f5d50; --pine-soft: #e3ece8; --mist: #dfe7e3; --sky1: #e9efec; --sky2: #f6f4ef;
+    --ridge1: #9fb5ab; --ridge2: #6f8f82; --ridge3: #2f5d50; --shadow: 0 1px 2px rgba(20,30,25,.06), 0 8px 24px rgba(20,30,25,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111614; --surface: #171d1b; --fg: #e7ece9; --muted: #9aa7a1; --line: #26302c;
+      --pine: #8cc5b4; --pine-soft: #1f2b27; --mist: #1c2522; --sky1: #16201d; --sky2: #111614;
+      --ridge1: #2a3a35; --ridge2: #33504a; --ridge3: #4e7e70; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: var(--pine); text-underline-offset: 3px; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  header.hero { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--sky1), var(--sky2)); }
+  .hero-inner { position: relative; z-index: 1; padding-block: 72px 140px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--pine); }
+  .eyebrow::before { content: ""; width: 18px; height: 2px; background: currentColor; border-radius: 2px; }
+  h1 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(2.6rem, 7vw, 4.2rem); line-height: 1.05; margin: 14px 0 10px; letter-spacing: -.02em; }
+  .lede { font-size: 1.15rem; color: var(--muted); margin: 0; max-width: 34ch; }
+  .ridges { position: absolute; left: 0; right: 0; bottom: -2px; width: 100%; height: 170px; }
+
+  /* Tabs */
+  nav.tabs { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .tablist { display: flex; gap: 4px; padding-block: 10px; overflow-x: auto; }
+  .tab { appearance: none; border: 0; background: transparent; color: var(--muted); font: 500 .95rem Inter, system-ui, sans-serif; padding: 9px 16px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .tab:hover { color: var(--fg); background: var(--mist); }
+  .tab[aria-selected="true"] { color: var(--surface); background: var(--pine); }
+  .tab:focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
+
+  /* Panels */
+  main.wrap { padding-block: 48px 72px; }
+  .panel { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; animation: fade .25s ease; }
+  .panel[hidden] { display: none; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 2rem; line-height: 1.15; margin: 0 0 14px; letter-spacing: -.01em; }
+  .panel p { margin: 0 0 14px; font-size: 1.05rem; }
+  .art { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 28px; }
+  .art svg { display: block; width: 100%; height: auto; }
+  .points { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
+  .points li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+  .points b { display: block; font-weight: 600; }
+  .points span { color: var(--muted); font-size: .95rem; }
+  .ico { width: 36px; height: 36px; border-radius: 10px; background: var(--pine-soft); color: var(--pine); display: grid; place-items: center; }
+  .ico svg { width: 20px; height: 20px; }
+  .note { margin-top: 18px; padding: 14px 16px; border-left: 3px solid var(--pine); background: var(--pine-soft); border-radius: 0 12px 12px 0; font-size: .95rem; }
+
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; padding-block: 22px 34px; }
+
+  @media (max-width: 760px) {
+    .hero-inner { padding-block: 48px 120px; }
+    .panel { grid-template-columns: 1fr; gap: 24px; }
+    .art { order: -1; padding: 20px; }
+    h2 { font-size: 1.7rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .panel { animation: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Snoqualmie, Washington</span>
+    <h1>The Bekkens</h1>
+    <p class="lede">A private household, supported by a private assistant.</p>
+  </div>
+  <!-- Cascade ridgelines, drawn for this site -->
+  <svg class="ridges" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="var(--ridge1)" d="M0 96 L120 60 L220 88 L340 34 L470 82 L600 46 L720 90 L860 40 L990 78 L1120 30 L1260 74 L1440 44 V170 H0Z"></path>
+    <path fill="var(--ridge2)" d="M0 128 L150 92 L260 118 L400 80 L540 120 L690 86 L820 124 L960 88 L1110 122 L1260 90 L1440 116 V170 H0Z"></path>
+    <path fill="var(--ridge3)" d="M0 170 V150 L40 140 L52 118 L64 140 L110 146 L124 122 L138 146 L230 152 L246 128 L262 152 L400 156 L1040 156 L1180 150 L1196 124 L1212 150 L1300 146 L1314 120 L1328 146 L1390 142 L1402 118 L1414 142 L1440 146 V170Z"></path>
+  </svg>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap tablist" role="tablist">
+    <button class="tab" role="tab" id="tab-about" aria-controls="p-about" aria-selected="true" tabindex="0">About</button>
+    <button class="tab" role="tab" id="tab-mail" aria-controls="p-mail" aria-selected="false" tabindex="-1">Bekken Mail</button>
+    <button class="tab" role="tab" id="tab-assistant" aria-controls="p-assistant" aria-selected="false" tabindex="-1">Assistant</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="panel" id="p-about" role="tabpanel" aria-labelledby="tab-about">
+    <div>
+      <h2>About</h2>
+      <p>The Bekken household runs with the help of a private, AI-driven assistant. It works from a computer in our home and helps the family keep up with day-to-day administration: schedules, accounts, appointments, and correspondence.</p>
+      <p>When our assistant contacts you, it is acting on the family's behalf. A family member stays involved in every decision.</p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 320 220">
+        <rect x="0" y="0" width="320" height="220" rx="14" fill="var(--sky1)"></rect>
+        <path d="M0 150 L70 92 L120 128 L190 70 L260 124 L320 96 V220 H0Z" fill="var(--ridge1)"></path>
+        <path d="M0 176 L80 140 L150 168 L230 132 L320 160 V220 H0Z" fill="var(--ridge2)"></path>
+        <g transform="translate(118 112)">
+          <path d="M0 40 L42 6 L84 40 V92 H0Z" fill="var(--surface)" stroke="var(--pine)" stroke-width="3" stroke-linejoin="round"></path>
+          <path d="M-6 44 L42 4 L90 44" fill="none" stroke="var(--pine)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <rect x="34" y="58" width="16" height="34" rx="2" fill="var(--pine)"></rect>
+          <rect x="12" y="52" width="14" height="14" rx="2" fill="var(--pine-soft)" stroke="var(--pine)" stroke-width="2"></rect>
+          <rect x="58" y="52" width="14" height="14" rx="2" fill="var(--pine-soft)" stroke="var(--pine)" stroke-width="2"></rect>
+        </g>
+        <g fill="var(--ridge3)">
+          <path d="M56 204 L76 150 L96 204Z"></path><path d="M66 176 L76 140 L86 176Z"></path>
+          <path d="M236 204 L254 156 L272 204Z"></path><path d="M262 204 L282 146 L302 204Z"></path>
+        </g>
+        <rect x="0" y="204" width="320" height="16" fill="var(--ridge3)"></rect>
+      </svg>
+    </div>
+  </section>
+
+  <section class="panel" id="p-mail" role="tabpanel" aria-labelledby="tab-mail" hidden="">
+    <div>
+      <h2>Bekken Mail</h2>
+      <p>Bekken Mail connects to our household's own Gmail account with <strong>read-only</strong> access. It reads mail so it can prepare a private summary and point out what needs attention.</p>
+      <ul class="points">
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></span><div><b>Read-only</b><span>It cannot send, delete, or change email. Google enforces that limit.</span></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"></path></svg></span><div><b>Stays at home</b><span>Mail is processed only on our home computer, never by a cloud service.</span></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span><div><b>Never sold or shared</b><span>Details are in our <a href="/privacy.html">privacy policy</a>.</span></div></li>
+      </ul>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 320 220">
+        <rect x="0" y="0" width="320" height="220" rx="14" fill="var(--sky1)"></rect>
+        <g transform="translate(60 46)">
+          <rect x="0" y="0" width="200" height="132" rx="14" fill="var(--surface)" stroke="var(--pine)" stroke-width="3"></rect>
+          <path d="M8 12 L100 78 L192 12" fill="none" stroke="var(--pine)" stroke-width="3" stroke-linejoin="round"></path>
+          <rect x="24" y="92" width="70" height="8" rx="4" fill="var(--mist)"></rect>
+          <rect x="24" y="108" width="110" height="8" rx="4" fill="var(--mist)"></rect>
+        </g>
+        <g transform="translate(206 120)">
+          <circle cx="30" cy="30" r="30" fill="var(--pine)"></circle>
+          <path d="M14 30s6-11 16-11 16 11 16 11-6 11-16 11-16-11-16-11Z" fill="none" stroke="var(--surface)" stroke-width="3"></path>
+          <circle cx="30" cy="30" r="4.5" fill="var(--surface)"></circle>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="panel" id="p-assistant" role="tabpanel" aria-labelledby="tab-assistant" hidden="">
+    <div>
+      <h2>Emails from our assistant</h2>
+      <p>From time to time our AI assistant writes to a business on the Bekken family's behalf, from an address at this domain such as <strong>assistant@thebekkens.com</strong>. Every one of those messages says that it comes from an AI assistant.</p>
+      <p>The assistant can ask questions, request quotes, and coordinate details. It <strong>never</strong> signs contracts, agrees to terms, or makes payments without a family member's direct approval.</p>
+      <p class="note">Prefer to talk with a person? Just say so in your reply, and the assistant will bring a family member in.</p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 320 220">
+        <rect x="0" y="0" width="320" height="220" rx="14" fill="var(--sky1)"></rect>
+        <g transform="translate(36 40)">
+          <rect x="0" y="0" width="170" height="70" rx="16" fill="var(--surface)" stroke="var(--line)" stroke-width="2"></rect>
+          <path d="M24 70 L24 90 L46 70Z" fill="var(--surface)" stroke="var(--line)" stroke-width="2" stroke-linejoin="round"></path>
+          <rect x="18" y="20" width="110" height="8" rx="4" fill="var(--mist)"></rect>
+          <rect x="18" y="38" width="80" height="8" rx="4" fill="var(--mist)"></rect>
+        </g>
+        <g transform="translate(114 104)">
+          <rect x="0" y="0" width="170" height="76" rx="16" fill="var(--pine)"></rect>
+          <path d="M146 76 L146 96 L124 76Z" fill="var(--pine)"></path>
+          <rect x="18" y="22" width="96" height="8" rx="4" fill="var(--pine-soft)"></rect>
+          <rect x="18" y="42" width="124" height="8" rx="4" fill="var(--pine-soft)"></rect>
+          <path d="M146 14 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z" fill="var(--surface)"></path>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 The Bekkens · Snoqualmie, Washington</span>
+    <span><a href="/privacy.html">Privacy policy</a> · <a href="mailto:privacy@thebekkens.com">privacy@thebekkens.com</a></span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    var names = { about: 'tab-about', mail: 'tab-mail', assistant: 'tab-assistant' };
+    function show(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+      var id = tab.getAttribute('aria-controls').replace('p-', '');
+      if (history.replaceState) history.replaceState(null, '', id === 'about' ? location.pathname : '#' + id);
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(t, false); });
+      t.addEventListener('keydown', function (e) {
+        var j = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length : -1;
+        if (j >= 0) { e.preventDefault(); show(tabs[j], true); }
+      });
+    });
+    var start = document.getElementById(names[location.hash.slice(1)] || 'tab-about');
+    show(start, false);
+  })();
+</script>
+</body></html>
