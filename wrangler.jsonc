@@ -1,0 +1,20 @@
+{
+  // Deployed by Cloudflare Workers Builds on every merge to main (deploy command: npx wrangler deploy).
+  // The name must match the live Worker exactly, or the build refuses to deploy.
+  "name": "winter-credit-07f9",
+  "compatibility_date": "2026-11-22",
+
+  // Static site only: no code runs; Cloudflare serves the files in public/ (index.html at /, privacy.html at
+  // /privacy.html and /privacy).
+  "assets": {
+    "directory": "./public"
+  },
+
+  // Domains stay managed in the dashboard (thebekkens.com is a Custom Domain there). With no "routes" key,
+  // deploys leave the domains alone; Cloudflare's docs pair that with workers_dev=false. This also retires the
+  // duplicate copy at winter-credit-07f9.aaronbekken.workers.dev, so the site lives only at thebekkens.com.
+  "workers_dev": false,
+  "preview_urls": false
+
+  // No "addresses" key on purpose: deploys never touch Email Routing (privacy@thebekkens.com forwarding).
+}

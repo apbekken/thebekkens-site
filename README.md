@@ -27,9 +27,15 @@ pasted into Cloudflare on 22 Nov and never kept in source control.
 - The Google Fonts link was restored as Fraunces 600 and Inter 400/500/600 (the browser had saved a local copy).
 
 ## Deploying
-Today: in the Cloudflare dashboard, open the `winter-credit-07f9` Worker and upload the `public/` files as a new
-deployment. Once the full Cloudflare connector (`https://mcp.cloudflare.com/mcp`) is connected, a
-`wrangler.jsonc` matching the Worker's live settings (routes, compatibility date, HTML handling) will be added,
-so deploys come straight from this repo.
+Merging to `main` **is** deploying: Cloudflare Workers Builds is connected to this repo and runs
+`npx wrangler deploy` with `wrangler.jsonc`, which uploads `public/` as a new version of the Worker
+`winter-credit-07f9`. So approving a pull request is approving the change going live.
+
+- If a deploy fails, the live site stays on the previous version. The build log is in the Cloudflare dashboard
+  (Workers & Pages → winter-credit-07f9 → Deployments).
+- To roll back: revert the pull request (a new merge redeploys the old files), or pick an earlier version under
+  Deployments in the dashboard.
+- `wrangler.jsonc` deliberately has no `routes` (the thebekkens.com Custom Domain is managed in the dashboard)
+  and no `addresses` (Email Routing for privacy@ is never touched by a deploy).
 
 `bold-leaf-3b67` is an unused Worker from the same day. It isn't attached to the domain.
