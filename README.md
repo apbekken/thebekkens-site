@@ -38,4 +38,6 @@ Merging to `main` **is** deploying: Cloudflare Workers Builds is connected to th
 - `wrangler.jsonc` deliberately has no `routes` (the thebekkens.com Custom Domain is managed in the dashboard)
   and no `addresses` (Email Routing for privacy@ is never touched by a deploy).
 
+Workers Builds was connected on 3 Dec 2026; the merge of the pull request that added this line was the first automatic deploy.
+
 `bold-leaf-3b67` is an unused Worker from the same day. It isn't attached to the domain.
