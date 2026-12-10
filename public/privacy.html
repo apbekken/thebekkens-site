@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy · The Bekkens</title>
@@ -33,29 +34,41 @@
 <div class="top"><div class="wrap"><a class="brand" href="/">The Bekkens</a><a href="/#mail">Bekken Mail</a></div></div>
 <main class="wrap">
   <h1>Privacy Policy</h1>
-  <p class="tag">Bekken Mail · Effective 22 November 2026</p>
+  <p class="tag">Bekken Mail · Effective 10 December 2026 · Previous version 22 November 2026</p>
   <div class="card">
     <h2>Who this covers</h2>
-    <p>Bekken Mail is a private tool that the Bekken household runs for its own use. It isn't offered to the public. Its only user is Aaron Bekken, and the only mailbox it reads is his.</p>
+    <p>Bekken Mail is a private tool that the Bekken household runs for its own use. It isn't offered to the public. Its only user is Aaron Bekken, and the only mailbox it reads and organizes is his.</p>
 
     <h2>What data it accesses</h2>
-    <p>Bekken Mail uses Google's <em>gmail.readonly</em> permission. That lets it read the content and labels of messages in the authorized account. It cannot send, delete, label, archive, or mark messages as read, and it does none of those things.</p>
+    <p>Bekken Mail uses two Google permissions. Each is kept by a separate program on the home computer.</p>
+    <ul>
+      <li><em>gmail.readonly</em>, for the morning summary and attention alerts. This program can only read messages and their labels.</li>
+      <li><em>gmail.modify</em>, for organizing mail and saving drafts when Aaron tells it to. This program can read messages, archive them, move them to Spam or Trash (Gmail keeps Trash for 30 days), mark them read or unread, and create or delete drafts that Bekken Mail itself made.</li>
+    </ul>
+    <p class="callout"><strong>Bekken Mail never sends email.</strong> Google's <em>gmail.modify</em> permission would allow sending, so this limit is enforced on the home computer. Every request is checked against a short list of allowed actions before it goes to Google. Requests to send, to delete mail permanently, or to change settings, filters or forwarding are refused. Aaron reviews and sends his own email in Gmail.</p>
 
     <h2>How the data is used</h2>
     <ul>
-      <li>To prepare a private morning summary of recent unread email.</li>
-      <li>To identify new messages that likely need Aaron's attention.</li>
+      <li>To prepare a private morning summary of recent unread email, sorted by what needs attention.</li>
+      <li>To identify new messages that likely need Aaron's attention, including possible phishing.</li>
+      <li>To show Aaron his inbox in a private app on his own phone.</li>
+      <li>To archive, junk, trash or mark messages, only when Aaron asks and confirms each request with Face ID.</li>
+      <li>To write email drafts from Aaron's instructions and save them to his Gmail Drafts after he confirms with Face ID.</li>
+      <li>To tidy up drafts Bekken Mail made. Once a day it deletes its own drafts that have gone more than 7 days without being sent. If such a draft was a reply Aaron never sent, the original email goes back to his inbox, marked unread. Emails themselves, sent mail and drafts Aaron writes are never touched.</li>
     </ul>
     <p>All processing happens on a computer in the Bekken home, using an AI model that runs on that computer. Email content is never sent to a cloud AI service.</p>
 
     <h2>Sharing</h2>
     <p>We do not sell, rent, share, or transfer Gmail data to anyone.</p>
-    <p class="callout">The only information that leaves the home computer is an optional phone notification. It contains only a <strong>count</strong>, such as "2 emails need you," and never senders, subjects, or content.</p>
+    <p>Aaron reads his mail in a private app on his own phone. It can't be reached from the public internet.</p>
+    <p class="callout">The only information that leaves the home computer otherwise is encrypted phone notifications. They contain only counts, a sender's display name, and a short suggested action of up to eight words. Examples: "2 need you · 3 FYI" and "Jo Smith — Reply about Tuesday". They never contain subjects, email addresses, links, or message content.</p>
 
     <h2>Storage and retention</h2>
     <ul>
-      <li>Summaries and alert notes are kept in a private, access-restricted folder on the home computer.</li>
-      <li>The Google access token is stored in that same folder, where no other program on the computer can read it.</li>
+      <li>Summaries, sorting notes and alert notes are kept in private, access-restricted folders on the home computer. Sorting notes shared with the private app are kept for 3 days.</li>
+      <li>For drafts it saved, Bekken Mail keeps a record of the subject and recipients, so it can tidy them up and list any that went unsent. It doesn't keep the draft text once the draft is saved to Gmail.</li>
+      <li>A tamper-evident activity log records what was done (for example "archived 3 messages") and Gmail's message IDs. It never records message content, subjects or addresses.</li>
+      <li>Each Google access token is stored where only the program that uses it can read it.</li>
       <li>Data is deleted when the tool is uninstalled or when the owner chooses to delete it.</li>
     </ul>
 
